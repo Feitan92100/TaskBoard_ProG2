@@ -36,7 +36,7 @@ describe('TaskHighlightComponent', () => {
 });
 
 
-fdescribe('TaskHighlightComponent - Tests simples', () => {
+describe('TaskHighlightComponent - Tests simples', () => {
 
   it('devrait initialiser title avec une chaîne vide', () => {
     const component = new TaskHighlightComponent();
