@@ -17,7 +17,11 @@
 <hr />
 
 <h3>Actions</h3>
-<button (click)="addTask('Nouvelle tâche')">Ajouter une tâche</button>
+<input #taskInput 
+       type="text" 
+       placeholder="Titre de la tâche"
+       (keyup.enter)="addTask(taskInput.value); taskInput.value = ''">
+<button type="button" (click)="addTask(taskInput.value); taskInput.value = ''">Ajouter Tâche</button>
 
 <!-- Zone d'injection du composant dynamique -->
 <div #highlightContainer></div>
