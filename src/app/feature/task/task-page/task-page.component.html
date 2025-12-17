@@ -1,27 +1,23 @@
-<div class="task-page">
-  <h1>Gestion des Tâches</h1>
+<h2>Liste des tâches</h2>
+@if (tasks$ | async; as tasks) {
+<ul>
+    @for (t of tasks; track t.id) {
+    <li>
+        {{ t.title }}
+        <button type="button" (click)="highlight(t)">
+        Mettre en avant
+        </button>
+    </li>
+    }
+</ul>
+} @else {
+<p>Chargement des tâches...</p>
+}
 
-  <div class="add-task">
-    <h2>Ajouter une tâche</h2>
-    <input #titleInput type="text" placeholder="Titre de la tâche">
-    <input #descInput type="text" placeholder="Description">
-    <button (click)="onAddTask(titleInput.value, descInput.value); titleInput.value=''; descInput.value=''">
-      Ajouter
-    </button>
-  </div>
+<hr />
 
-  <h2>Liste des tâches</h2>
-  
-  @if (tasks$ | async; as tasks) {
-    <ul>
-      @for (task of tasks; track task.id) {
-        <li>
-          <h3>{{ task.title }}</h3>
-          <p>{{ task.description }}</p>
-        </li>
-      }
-    </ul>
-  } @else {
-    <p>Chargement des tâches...</p>
-  }
-</div>
+<h3>Actions</h3>
+<button (click)="addTask('Nouvelle tâche')">Ajouter une tâche</button>
+
+<!-- Zone d'injection du composant dynamique -->
+<div #highlightContainer></div>
