@@ -1,22 +1,24 @@
 import { AsyncPipe } from '@angular/common';
-import { Component, ViewChild, ViewContainerRef } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ViewChild, ViewContainerRef } from '@angular/core';
 import { TaskService } from '../../../core/services/task.service';
+import { TaskFilterComponent } from '../task-filter/task-filter.component';
 import { TaskHighlightComponent } from '../task-highlight/task-highlight.component';
 
 @Component({
   selector: 'app-task-page',
   standalone: true,
-  imports: [AsyncPipe],
+  imports: [AsyncPipe, TaskFilterComponent],
   templateUrl: './task-page.component.html',
-  styleUrl: './task-page.component.css'
+  styleUrl: './task-page.component.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TaskPageComponent {
   
-  tasks$!: ReturnType<TaskService['getTasks']>;
+  tasks$;
   @ViewChild('highlightContainer', { read: ViewContainerRef }) container!: ViewContainerRef;
 
   constructor(private taskService: TaskService) {
-    this.tasks$ = this.taskService.tasks$;
+    this.tasks$ = this.taskService.filteredTasks$;
   }
 
   addTask(title: string) {
@@ -24,7 +26,6 @@ export class TaskPageComponent {
   }
 
   highlight(task: any) {
-    // Efface le contenu précédent
     this.container.clear();
     
     // Crée le composant TaskHighlight
@@ -32,5 +33,9 @@ export class TaskPageComponent {
     
     // Passe les données au composant
     ref.instance.title = task.title;
+  }
+
+  onFilterChange(searchTerm: string) {
+    this.taskService.setSearchTerm(searchTerm);
   }
 }

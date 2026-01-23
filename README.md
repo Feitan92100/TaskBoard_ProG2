@@ -317,6 +317,29 @@ ng build --configuration=production  # Build optimisé
 
 ---
 
+
+## Séquence 5 – Optimisation des Performances et Architecture Avancée
+
+### 📊 Objectif : Score Lighthouse > 90
+
+Cette séquence implémente des optimisations avancées pour améliorer les performances, l'architecture et l'expérience utilisateur, avec un objectif de score Lighthouse supérieur à 90.
+
+### 1. Optimisations de Performance
+
+#### ✅ Stratégie de Détection OnPush
+**Implémentation :**
+- Appliquée à [TaskPageComponent](src/app/feature/task/task-page/task-page.component.ts#L13)
+- Appliquée à [TaskHighlightComponent](src/app/feature/task/task-highlight/task-highlight.component.ts#L9)
+- Appliquée à [TaskFilterComponent](src/app/feature/task/task-filter/task-filter.component.ts#L9)
+
+**Code :**
+```typescript
+@Component({
+  selector: 'app-task-page',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  // ...
+})
+
 ## Further help
 
 To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.

@@ -1,0 +1,11 @@
+.header-nav {
+  padding: .5rem;
+  border-bottom: 1px solid #ddd;
+}
+
+.header-nav a {
+  margin-right: 1rem; /* Ajoute un espace à droite de chaque lien */
+}
+.header-nav a:last-child {
+  margin-right: 0; /* Supprime l'espace à droite du dernier lien */
+}

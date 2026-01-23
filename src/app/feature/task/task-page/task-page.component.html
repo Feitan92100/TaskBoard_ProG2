@@ -1,6 +1,9 @@
 <h2>Liste des tâches</h2>
+
+<app-task-filter (filterChange)="onFilterChange($event)"></app-task-filter>
+
 @if (tasks$ | async; as tasks) {
-<ul>
+<ul class="task-list">
     @for (t of tasks; track t.id) {
     <li>
         {{ t.title }}

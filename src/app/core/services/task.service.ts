@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Title } from '@angular/platform-browser';
-import { BehaviorSubject, of } from 'rxjs';
-import { delay } from 'rxjs/operators';
+import { BehaviorSubject, combineLatest, of } from 'rxjs';
+import { map } from 'rxjs/operators';
 
 @Injectable({ providedIn: 'root' })
 export class TaskService {
@@ -11,13 +11,25 @@ export class TaskService {
     { id: 3, title: 'Task 3', description: 'Description for Task 3', completed: false }
   ];
 
-  getTasks() {
-    return of(this.tasks).pipe(delay(1000));
-  }
-
   private taskSubject = new BehaviorSubject(this.tasks);
-  tasks$ = this.taskSubject.asObservable();
+  private searchTermSubject = new BehaviorSubject<string>('');
 
+  tasks$ = this.taskSubject.asObservable();
+  searchTerm$ = this.searchTermSubject.asObservable();
+
+  // Observable combiné pour les tâches filtrées
+  filteredTasks$ = combineLatest([this.tasks$, this.searchTerm$]).pipe(
+    map(([tasks, searchTerm]) => {
+      if (!searchTerm) {
+        return tasks;
+      }
+      return tasks.filter(task => 
+        task.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        task.description.toLowerCase().includes(searchTerm.toLowerCase())
+      );
+    })
+  );
+  
   addTask(task: { title: string; description: string }) {
     const newTask = { id: Date.now(), title: task.title, description: task.description, completed: false };
     this.tasks = [...this.tasks, newTask];
@@ -48,5 +60,10 @@ export class TaskService {
       task.id === id ? { ...task, completed: !task.completed } : task
     );
     this.taskSubject.next(this.tasks);
+  }
+
+  // Méthode pour mettre à jour le terme de recherche
+  setSearchTerm(term: string) {
+    this.searchTermSubject.next(term);
   }
 }
